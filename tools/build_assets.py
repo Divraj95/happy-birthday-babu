@@ -27,7 +27,7 @@ def girl(anim):
 girl("Walk").save(f"{OUT}/girl_walk.png")
 
 # Div's character: brown skin, long black beard, white shirt, hand-drawn turban layer
-TURBAN = {"c": (47, 63, 143, 255), "d": (31, 44, 108, 255), "h": (84, 104, 196, 255), "k": (24, 32, 80, 255), "#": (0, 0, 0, 255)}
+TURBAN = {"c": (44, 44, 52, 255), "d": (26, 26, 32, 255), "h": (78, 78, 92, 255), "k": (16, 16, 20, 255), "#": (0, 0, 0, 255)}
 def turban(img, skin, fw=32):
     for fy in range(0, skin.height, fw):
         for fx in range(0, skin.width, fw):
@@ -54,10 +54,17 @@ def guy(anim):
               f"Body/Trousers/*{anim}_Trousers_black.png",
               f"Body/Shoes/*{anim}_Shoes_brownleather.png",
               f"Body/Shirt/*{anim}_Shirt_white.png",
-              f"Head/Facial_Hair/LongBeard/*{anim}_FacialHair_LongBeard_black.png"]
+              f"Head/Facial_Hair/Chin_Strap/*{anim}_FacialHair_ChinStrap_black.png",
+              f"Head/Facial_Hair/Goatee/*{anim}_FacialHair_Goatee_black.png"]
     base = None
     for l in layers:
         im = G(NPC + anim + "/" + l)
+        if "FacialHair" in l:  # darken the beard
+            px = im.load()
+            for yy in range(im.height):
+                for xx in range(im.width):
+                    r, g, b, a = px[xx, yy]
+                    if a: px[xx, yy] = (int(r * 0.45), int(g * 0.45), int(b * 0.45), a)
         base = base or Image.new("RGBA", im.size)
         base.alpha_composite(im)
     return turban(base, G(NPC + anim + "/" + layers[0]))
