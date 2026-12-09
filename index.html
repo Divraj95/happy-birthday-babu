@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1040">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>A little adventure for you</title>
+<meta property="og:title" content="A little adventure for you 🎁">
+<meta property="og:description" content="Tap to start.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="pill">Walk to the door ✨</div>
+  <div class="sub">tap or hold where you want to go</div>
+</div>
+
+<div id="party" class="hidden">
+  <h1 id="title"></h1>
+  <div id="name"></div>
+  <div id="hint" class="hidden">Tap to blow out the candles 🎂</div>
+  <div id="card" class="hidden">
+    <div id="msg"></div>
+    <div id="from"></div>
+    <button id="again" class="hidden">↺ play again</button>
+  </div>
+  <div id="credits">Art: Minifantasy by Krishna Palacio</div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="gift">🎁</div>
+    <p>A little adventure<br>for <span id="startName"></span></p>
+    <button id="startBtn">Start ▶</button>
+    <small>sound on 🔊</small>
+  </div>
+</div>
+
+<button id="mute" aria-label="Toggle sound">🔊</button>
+<div id="flash"></div>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
