@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const cvs = $("c"), ctx = cvs.getContext("2d");
 
 // ---------- assets ----------
-const NAMES = ["girl_walk", "girl_idle", "cottage", "grass", "bush_blue", "bush_purple",
+const NAMES = ["girl_walk", "girl_idle", "guy_walk", "guy_idle", "cottage", "grass", "bush_blue", "bush_purple",
   "bush_pink", "bush_yellow", "bush_green", "tree_s", "tree_m", "heart", "bubble"];
 const IMG = {};
 const loadAll = Promise.all(NAMES.map((n) => new Promise((res) => {
@@ -152,8 +152,8 @@ function updatePlayer(dt) {
   if (p.y < G.door.y + 1.5 && p.x >= G.door.x0 && p.x <= G.door.x1) enterDoor();
 }
 
-function drawChar(x, y, row, t, moving, alpha = 1, k = 1) {
-  const img = moving ? IMG.girl_walk : IMG.girl_idle;
+function drawChar(x, y, row, t, moving, alpha = 1, k = 1, who = "girl") {
+  const img = IMG[who + (moving ? "_walk" : "_idle")];
   const frames = moving ? 4 : 16, fps = moving ? 8 : 8;
   const f = Math.floor(t * fps) % frames;
   ctx.globalAlpha = 0.25 * alpha; ctx.fillStyle = "#000";
@@ -223,7 +223,7 @@ const COLS = ["#ff5fa2", "#ffd23f", "#6fd3ff", "#b48cff", "#7cf29a", "#ff8a4c", 
 function startParty() {
   state = "party"; stateT = 0; party.startedAt = performance.now();
   $("flash").style.opacity = 0;
-  const title = `Happy ${CFG.age || 25}th Birthday`;
+  const title = "Happy Birthday";
   $("title").innerHTML = [...title].map((c, i) =>
     c === " " ? '<span class="sp"> </span>' : `<span style="animation-delay:${i * 0.08}s">${c}</span>`).join("");
   $("name").textContent = CFG.name ? CFG.name + "!" : "";
@@ -288,11 +288,11 @@ function showCard() {
 $("again").addEventListener("click", () => location.reload());
 
 const cakeBase = () => Math.round(H * 0.6);
+const CANDLES = [[-9, "#ff6fa8"], [-5, "#6fd3ff"], [-1, "#ffd23f"], [3, "#7cf29a"], [7, "#b48cff"]];
 function cakeFlames() {
   const x = Math.round(W / 2), top = cakeBase() - 26;
-  return [{ x: x - 5, y: top - 13 }, { x: x + 4, y: top - 13 }];
+  return CANDLES.map(([dx]) => ({ x: x + dx + 1, y: top - 10 }));
 }
-const DIG = { 2: ["111", "001", "111", "100", "111"], 5: ["111", "100", "111", "001", "111"] };
 function px(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
 function drawCake() {
   const x = Math.round(W / 2), base = cakeBase();
@@ -319,13 +319,13 @@ function drawCake() {
   const spr = [[-15, -8, "#ffd23f"], [-8, -6, "#6fd3ff"], [-1, -8, "#7cf29a"], [6, -6, "#ffd23f"], [13, -8, "#6fd3ff"],
     [-9, -18, "#ff5fa2"], [-3, -17, "#ffd23f"], [4, -18, "#6fd3ff"], [9, -17, "#ff5fa2"]];
   for (const [sx, sy, c] of spr) px(x + sx, base + sy, 1, 1, c);
-  // number candles "2" "5"
+  // striped birthday candles
   const top = base - 26;
-  [["2", x - 7, "#ffd23f", "#b07c00"], ["5", x + 2, "#6fd3ff", "#1f6f9a"]].forEach(([d, cx, c, dark]) => {
-    px(cx - 1, top - 11, 5, 11, dark);
-    DIG[d].forEach((row, ry) => [...row].forEach((v, rx) => { if (v === "1") px(cx + rx, top - 10 + ry * 2, 1, 2, c); }));
-    px(cx + 1, top - 13, 1, 2, "#333");
-  });
+  for (const [dx, c] of CANDLES) {
+    const cx = x + dx;
+    for (let i = 0; i < 8; i++) px(cx, top - 8 + i, 2, 1, (i % 3 === 0) ? "#ffffff" : c);
+    px(cx + 1, top - 10, 1, 2, "#333");
+  }
   // flames
   if (!party.blown) for (const f of cakeFlames()) {
     const fl = Math.sin(time * 18 + f.x) > 0 ? 1 : 0;
@@ -390,6 +390,9 @@ function drawParty() {
   const hop = party.blown ? Math.round(Math.abs(Math.sin(party.blownT * 6)) * 4) * (party.blownT < 3 ? 1 : 0.5) : 0;
   const gx = Math.round(W / 2 - 36), gy = cakeBase() + 12 - Math.round(hop);
   drawChar(gx, gy, 1, time, false, 1, 2);
+  // Div, on the other side of the cake
+  const hop2 = party.blown ? Math.round(Math.abs(Math.sin(party.blownT * 6 + 1.2)) * 4) * (party.blownT < 3 ? 1 : 0.5) : 0;
+  drawChar(Math.round(W / 2 + 36), cakeBase() + 12 - Math.round(hop2), 0, time + 0.5, false, 1, 2, "guy");
   // heart bubble
   const by = gy - 38 + Math.round(Math.sin(time * 3));
   ctx.drawImage(IMG.bubble, Math.round(gx - 6), by);
