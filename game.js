@@ -373,7 +373,8 @@ function updateParty(dt) {
   party.hearts = party.hearts.filter((h) => h.life > 0);
   party.nextFw -= dt;
   if (party.nextFw <= 0) { firework(rand(W * 0.15, W * 0.85), rand(H * 0.12, H * 0.35)); party.nextFw = party.blown ? rand(0.8, 1.6) : rand(2, 3.5); }
-  if (Math.random() < dt * (party.blown ? 1.4 : 0.6)) party.hearts.push({ x: W / 2 - 39 + rand(-3, 3), y: cakeBase() - 14, p: rand(0, 6), life: 2.2 });
+  for (const hx of [W / 2 - 39, W / 2 + 33])
+    if (Math.random() < dt * (party.blown ? 1.4 : 0.6)) party.hearts.push({ x: hx + rand(-3, 3), y: cakeBase() - 14, p: rand(0, 6), life: 2.2 });
 }
 function drawParty() {
   const g = ctx.createLinearGradient(0, 0, 0, H);
@@ -392,7 +393,11 @@ function drawParty() {
   drawChar(gx, gy, 1, time, false, 1, 2);
   // Div, on the other side of the cake
   const hop2 = party.blown ? Math.round(Math.abs(Math.sin(party.blownT * 6 + 1.2)) * 4) * (party.blownT < 3 ? 1 : 0.5) : 0;
-  drawChar(Math.round(W / 2 + 36), cakeBase() + 12 - Math.round(hop2), 0, time + 0.5, false, 1, 2, "guy");
+  const g2x = Math.round(W / 2 + 36), g2y = cakeBase() + 12 - Math.round(hop2);
+  drawChar(g2x, g2y, 0, time + 0.5, false, 1, 2, "guy");
+  const by2 = g2y - 38 + Math.round(Math.sin(time * 3 + 1.5));
+  ctx.drawImage(IMG.bubble, g2x - 6, by2);
+  ctx.drawImage(IMG.heart, 5, 5, 7, 6, g2x - 4, by2 + 3, 7, 6);
   // heart bubble
   const by = gy - 38 + Math.round(Math.sin(time * 3));
   ctx.drawImage(IMG.bubble, Math.round(gx - 6), by);
