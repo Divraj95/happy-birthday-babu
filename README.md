@@ -1,7 +1,7 @@
 # Birthday door game
 
 A tiny mobile-first web game: walk to the cottage door, step inside, and the party starts
-(cake with "25" candles to blow out, balloons, confetti, fireworks, a personal message and a
+(cake with candles to blow out, balloons, confetti, fireworks, a personal message and a
 chiptune "Happy Birthday").
 
 ## Personalise
