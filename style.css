@@ -78,10 +78,7 @@ button { font: inherit; cursor: pointer; }
   display: block; margin: 14px auto 0; font-size: 9px; padding: 8px 12px; border-radius: 4px;
   border: 0; background: #5b1f4a; color: #fff; transition: opacity .4s;
 }
-#credits {
-  position: absolute; left: 0; right: 0; bottom: max(6px, env(safe-area-inset-bottom));
-  font-size: 7px; opacity: .55;
-}
+#credits { margin-top: 10px; text-align: center; font-size: 6px; opacity: .35; }
 
 #mute {
   position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5;

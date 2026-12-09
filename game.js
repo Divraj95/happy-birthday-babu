@@ -226,7 +226,7 @@ function startParty() {
   const title = "Happy Birthday";
   $("title").innerHTML = [...title].map((c, i) =>
     c === " " ? '<span class="sp"> </span>' : `<span style="animation-delay:${i * 0.08}s">${c}</span>`).join("");
-  $("name").textContent = CFG.name ? CFG.name + "!" : "";
+  $("name").textContent = (CFG.nickname || CFG.name) ? (CFG.nickname || CFG.name) + "!" : "";
   $("party").classList.remove("hidden");
   party.stars = Array.from({ length: Math.round(W * H / 120) }, () => ({ x: rand(0, W), y: rand(0, H * 0.7), p: rand(0, 6) }));
   party.balloons = Array.from({ length: 9 }, () => newBalloon(rand(H * 0.3, H + 40)));
