@@ -27,7 +27,7 @@ def girl(anim):
 girl("Walk").save(f"{OUT}/girl_walk.png")
 
 # Div's character: brown skin, long black beard, white shirt, hand-drawn turban layer
-TURBAN = {"c": (47, 63, 143, 255), "d": (31, 44, 108, 255), "h": (84, 104, 196, 255), "#": (0, 0, 0, 255)}
+TURBAN = {"c": (47, 63, 143, 255), "d": (31, 44, 108, 255), "h": (84, 104, 196, 255), "k": (24, 32, 80, 255), "#": (0, 0, 0, 255)}
 def turban(img, skin, fw=32):
     for fy in range(0, skin.height, fw):
         for fx in range(0, skin.width, fw):
@@ -38,12 +38,13 @@ def turban(img, skin, fw=32):
             back = (fy // fw) >= 2                   # rows 2/3 face away
             w = b - a + 1
             mid = (w - 2) // 2
-            inner = lambda f: "".join(f(i) for i in range(w - 2))
-            rows = [(-3, "." * (mid) + "##" + "." * (w - mid - 2)),
-                    (-2, "." + "#" + inner(lambda i: "h" if i == mid - 1 else "c")[1:-1] + "#" + "."),
-                    (-1, "#" + inner(lambda i: "d" if i == mid - 1 else ("h" if i == 0 else "c")) + "#"),
-                    (0, "#" + inner(lambda i: "d" if i == mid else "c") + "#")]
-            if back: rows += [(1, "#" + "c" * (w - 2) + "#"), (2, "#" + "d" * (w - 2) + "#")]
+            chk = lambda r: "".join("d" if (i + r) % 2 else "c" for i in range(w - 2))  # parna check
+            # parna: snug rounded wrap hugging the head, small knot on top
+            rows = [(-2, "." * mid + "kk" + "." * (w - mid - 2)),
+                    (-1, ".#" + ("h" + "c" * (w - 5)) + "#."),
+                    (0, "#" + chk(0) + "#"),
+                    (1, "#" + chk(1) + "#")]
+            if back: rows += [(2, "#" + chk(0) + "#")]
             for dy, row in rows:
                 for i, ch in enumerate(row):
                     if ch != ".": img.putpixel((fx + a + i, fy + y0 + dy), TURBAN[ch])
